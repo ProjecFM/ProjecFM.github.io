@@ -14,11 +14,18 @@ export async function request(path){
  let response;
  try{
    response=await fetch('https://api.bilibili.com/x/'+path,{headers,redirect:'error',signal:AbortSignal.timeout(12000)});
- }catch{requireData(false,fail)}
- if(!response.ok){await response.body?.cancel();requireData(false,'B 站暂未提供数据（HTTP '+response.status+'）')}
+ }catch{throw Object.assign(Error(fail),{status:502,archiveStatus:'网络连接失败或超时',retryable:true})}
+ if(!response.ok){
+   await response.body?.cancel();
+   const archiveStatus='HTTP '+response.status;
+   throw Object.assign(Error('B 站暂未提供数据（'+archiveStatus+'）'),{status:502,archiveStatus,retryable:response.status>=500});
+ }
  let result;
- try{result=await response.json()}catch{requireData(false,fail)}
- requireData(result?.code===0&&result.data,'B 站暂未提供数据（'+String(result?.code??'无响应')+'）');
+ try{result=await response.json()}catch{throw Object.assign(Error(fail),{status:502,archiveStatus:'响应格式异常'})}
+ if(result?.code!==0||!result.data){
+   const archiveStatus=Number.isSafeInteger(result?.code)?'API '+result.code:'无数据';
+   throw Object.assign(Error('B 站暂未提供数据（'+archiveStatus+'）'),{status:502,archiveStatus});
+ }
  return result.data;
 }
 export function poster(value){

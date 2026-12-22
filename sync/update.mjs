@@ -2,6 +2,7 @@
 import {readFileSync,writeFileSync,mkdirSync,existsSync,rmSync,readdirSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {createHash} from 'node:crypto';
+import {setTimeout as wait} from 'node:timers/promises';
 import {DatabaseSync} from 'node:sqlite';
 import {loadArchive,bv} from './archive.mjs';
 import {steamSpace} from './steam.mjs';
@@ -47,7 +48,7 @@ async function steamUpdate(seed,cache,key,client,delay){
    return {display:service.read(),cache:JSON.parse(db.prepare('SELECT snapshot FROM steam_space').get().snapshot)};
  }finally{db.close()}
 }
-export async function refresh(root,{key=process.env.STEAM_WEB_API_KEY?.trim(),archive=loadArchive,client,delay=900,force=false}={}){
+export async function refresh(root,{key=process.env.STEAM_WEB_API_KEY?.trim(),archive=loadArchive,client,delay=900,force=false,retryDelay=5000}={}){
  const state=join(root,'.state'),content=join(root,'site','content');
  mkdirSync(state,{recursive:true});
  const file=name=>join(content,name+'.json');
@@ -57,10 +58,19 @@ export async function refresh(root,{key=process.env.STEAM_WEB_API_KEY?.trim(),ar
  let videos=cached(cache('videos'))||read(file('videos'));
  if(force||!videos.info.completed||Date.now()-videos.info.completed>=55*60000){
    try{
-     const fresh=await archive();
+     let fresh;
+     try{fresh=await archive()}catch(e){
+       if(!e?.retryable)throw e;
+       await wait(retryDelay);
+       fresh=await archive();
+     }
      videos=mergeArchive(videos,fresh,selection);
-     if(fresh.items.length<fresh.total)console.warn('::warning::B 站仅返回部分投稿，已合并到上次的列表');
-   }catch{console.warn('::warning::B 站暂不可用，保留上次的列表')}
+     if(fresh.items.length<fresh.total)console.warn('::warning::B 站返回 '+fresh.items.length+' / '+fresh.total+' 条，已合并到上次的列表');
+   }catch(e){
+     // Only expose local labels and numeric status codes in public Actions logs.
+     const reason=/^(?:HTTP \d{3}|API -?\d{1,16}|网络连接失败或超时|响应格式异常|无数据)$/.test(e?.archiveStatus)?e.archiveStatus:'列表不完整';
+     console.warn('::warning::B 站暂不可用（'+reason+'），保留上次的列表');
+   }
  }
  const used=new Set();
  for(const v of videos.items){
