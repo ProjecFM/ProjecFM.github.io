@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#040914">
+<title>ProFM · 个人主页</title>
+<link rel="icon" href="./icon.svg">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/manrope.woff2">
+<link rel="stylesheet" href="./common.css">
+<link rel="stylesheet" href="./home.css">
+<link rel="stylesheet" href="./videos.css">
+<link rel="stylesheet" href="./steam.css">
+<script type="module" src="./home.js"></script>
+</head>
+<body>
+<div class="scene" aria-hidden="true"><div class="sky"></div><div class="stars"></div><div class="planet"><canvas></canvas></div></div>
+<div class="shell">
+ <header class="top">
+   <a href="#home" class="brand"><img src="./icon.svg" alt=""><span>ProFM</span></a>
+   <nav aria-label="主导航"><a href="#home" aria-current="page">首页</a><a href="#about">关于我</a><a href="#videos">我的视频</a><a href="#steam">Steam 空间</a><a href="#contact">联系我</a></nav>
+   <div class="tools">
+     <time id="now"><span id="date"></span><b id="time"></b></time>
+     <button type="button" data-icon="expand" id="fullscreen" title="全屏" aria-label="全屏"></button>
+   </div>
+ </header>
+ <main>
+   <section id="home" class="view hero">
+     <a class="portrait" href="#about" aria-label="关于我"><img alt="头像" class="avatar"><i></i></a>
+     <h1></h1>
+     <p id="signature"></p>
+     <div id="links" aria-label="社交链接"></div>
+   </section>
+   <section id="about" class="view glass panel" hidden>
+     <a class="close" aria-label="回到首页" href="#home" data-icon="close"></a>
+     <div class="intro"><img class="avatar" alt="头像"><div><small>ABOUT ME</small><h2></h2></div></div>
+     <p id="bio"></p><h3>兴趣爱好</h3>
+     <div id="interests"></div>
+     <a href="#contact" class="action"><span data-icon="message"></span>联系我</a>
+   </section>
+   <section id="videos" class="view" hidden>
+     <div id="feature" class="glass" hidden></div>
+     <div class="collection">
+       <div class="collection-head">
+         <div class="title-line"><h2>我的视频</h2><span id="video-count"></span>
+           <a class="bili-space" href="https://space.bilibili.com/470971938/upload/video" target="_blank" rel="noopener noreferrer"><span data-icon="bilibili"></span>个人空间 ↗</a>
+         </div>
+         <div class="video-search">
+           <label><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg><input type="search" id="v-query" placeholder="搜索标题或 BV 号" aria-label="搜索视频"></label>
+           <select id="v-order" aria-label="排序方式"><option value="default">默认排序</option><option value="date">最新发布</option><option value="views">最多播放</option><option value="long">时长优先</option><option value="old">最早发布</option></select>
+         </div>
+       </div>
+       <div id="categories" aria-label="视频分类"></div>
+       <div id="library"></div>
+       <div id="v-empty" role="status">正在载入视频…</div>
+       <div id="pages" aria-label="视频分页"></div>
+     </div>
+   </section>
+   <section id="steam" class="view" hidden>
+     <div id="steam-hero" class="glass">
+       <div id="steam-art" aria-hidden="true"></div>
+       <div class="steam-person">
+         <div class="steam-label"><span data-icon="steam"></span> STEAM <span class="s-rule"></span> 玩家档案</div>
+         <div class="steam-name"><img id="s-avatar" hidden alt="Steam 头像"><div><h2 id="s-name">ProjecFM</h2><div id="s-status"></div></div></div>
+         <p id="s-bio" hidden></p>
+         <a href="https://steamcommunity.com/id/ProjecFM/" target="_blank" rel="noopener noreferrer" class="action">在 Steam 查看 ↗</a>
+       </div>
+       <div id="s-carousel" hidden></div>
+     </div>
+     <div id="s-content"></div>
+     <div class="s-foot"><span id="s-updated"></span>
+       <details><summary>数据说明</summary><p>本页由站长独立制作，数据来自 Steam。展示 ProjecFM 最近一次同步的玩家资料、游戏时长、成就、公开评测和截图。在线状态以资料更新时间为准。页面加载图片时会连接 Steam 的内容服务器，访客无需登录。数据可能存在同步延迟。Steam 为 Valve 的商标。</p></details>
+     </div>
+   </section>
+   <section id="contact" class="view" hidden>
+     <header class="contact-heading"><small>CONTACT</small><h2>联系我</h2></header>
+     <div class="contact-cards">
+       <article class="contact-card glass bili">
+         <div class="contact-mark" data-icon="bilibili"></div>
+         <h3>哔哩哔哩</h3>
+         <a class="contact-id" href="https://space.bilibili.com/470971938" target="_blank" rel="noreferrer">UID 470971938 ↗</a>
+         <a class="contact-action" href="https://message.bilibili.com/#/whisper/mid470971938" target="_blank" rel="noreferrer">发送私信 <span data-icon="send"></span></a>
+       </article>
+       <article class="contact-card glass gaming">
+         <div class="contact-mark" data-icon="steam"></div>
+         <h3>Steam</h3>
+         <span class="contact-id">ProjecFM</span>
+         <a class="contact-action" href="https://steamcommunity.com/id/ProjecFM/" target="_blank" rel="noreferrer">访问个人主页 <span aria-hidden="true">↗</span></a>
+       </article>
+     </div>
+   </section>
+ </main>
+ <footer>
+   <div class="dock">
+     <div class="glass" id="playlist" hidden>
+       <div class="row"><strong>播放列表</strong><button data-icon="close" title="关闭" aria-label="关闭"></button></div>
+       <div class="songs"></div>
+       <div class="volume row"><button data-icon="volume" id="mute" title="静音" aria-label="静音"></button><input type="range" id="volume" aria-label="音量" max="100" value="32"></div>
+     </div>
+     <div class="glass player">
+       <button id="track" aria-label="播放列表和音量" title="播放列表和音量" aria-expanded="false"><img alt="专辑封面" id="cover"><span class="track-label"><b id="song"></b><span id="artist"></span></span></button>
+       <div class="controls"><button data-icon="prev" id="prev" aria-label="上一首" title="上一首"></button>
+       <button id="play" data-icon="play" aria-label="播放" title="播放"></button>
+       <button data-icon="next" id="next" aria-label="下一首" title="下一首"></button></div>
+       <input type="range" id="progress" aria-label="播放进度" min="0" max="1000" value="0">
+     </div>
+     <audio preload="metadata"></audio>
+   </div>
+   <button id="quote" aria-label="换一句语录" title="换一句语录"><span id="sentence"></span><span data-icon="refresh"></span></button>
+   <div class="stats">
+     <div title="网站运行时间"><span data-icon="clock"></span><span id="age"></span></div>
+     <a href="#videos" title="查看我的视频"><span data-icon="bilibili"></span><span id="post-total"></span></a>
+     <a href="#steam" title="查看 Steam 空间"><span data-icon="steam"></span><span id="game-total"></span></a>
+   </div>
+ </footer>
+</div>
+<dialog id="steam-dialog" class="glass" aria-labelledby="s-d-title"><button class="close" aria-label="关闭详情" data-icon="close" autofocus></button><div id="s-detail"></div></dialog>
+<dialog id="theater" aria-labelledby="v-title">
+   <div class="screen">
+     <div class="cinema-bar"><span><span data-icon="video"></span>沉浸影院</span><button id="exit-film" title="关闭影院" aria-label="关闭影院" data-icon="close" autofocus></button></div>
+     <div id="frame"><span>正在连接 B 站…</span></div>
+     <div class="cinema-info">
+       <div><h3 id="v-title"></h3><div class="v-meta" id="cinema-meta"></div></div>
+       <div class="cinema-actions">
+         <button id="retry-film" data-icon="refresh" aria-label="重新加载播放器" title="重新加载播放器"></button>
+         <button id="film-prev" data-icon="prev" aria-label="上一个视频" title="上一个视频"></button>
+         <button id="film-next" data-icon="next" aria-label="下一个视频" title="下一个视频"></button>
+         <a target="_blank" rel="noopener noreferrer" id="watch-bili">前往 B 站观看 ↗</a>
+       </div>
+     </div>
+   </div>
+</dialog>
+
+<div id="toast" role="status" hidden></div>
+</body></html>
